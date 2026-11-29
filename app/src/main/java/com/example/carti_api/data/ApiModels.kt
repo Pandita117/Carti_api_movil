@@ -24,3 +24,11 @@ data class SongRequest(
     val lyrics: String?= null,
     val album_id : Long,
 )
+
+
+data class AlbumRequest(
+    val album_name: String,
+    val release_date : Date,
+    val long : Int,
+    val description : String?=null,
+)
