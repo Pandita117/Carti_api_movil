@@ -19,26 +19,27 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.carti_api.ui.theme.Carti_apiTheme
+import com.example.carti_api.components.AppTopBar
+import com.example.carti_api.ui.screens.AlbumScreen
+import com.example.carti_api.ui.screens.SongScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            Carti_apiTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                   MyApp()
                 }
             }
         }
-    }
-}
+
+
+@Composable
 fun MyApp() {
 
     val navController = rememberNavController()
     var isDarkTheme by rememberSaveable { mutableStateOf(false) }
 
-    GamesRetrofitTheme(darkTheme = isDarkTheme) {
+    Carti_apiTheme (darkTheme = isDarkTheme) {
 
         Scaffold(
             topBar = {
@@ -51,15 +52,15 @@ fun MyApp() {
         ) { padding ->
             NavHost(
                 navController = navController,
-                startDestination = "games",
+                startDestination = "songs",
                 modifier = Modifier.padding(padding)
             ) {
-                composable("games") {
-                    GamesScreen()
+                composable("songs") {
+                    SongScreen()
                 }
 
-                composable("developers") {
-                    DevelopersScreen()
+                composable("albums") {
+                    AlbumScreen()
                 }
             }
         }

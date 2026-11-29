@@ -39,7 +39,7 @@ import com.example.carti_api.network.RetrofitClient
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GamesScreen() {
+fun SongScreen() {
     val api = RetrofitClient.api
 
     var songs by remember { mutableStateOf(listOf<SongDTO>()) }

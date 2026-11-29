@@ -40,7 +40,7 @@ import androidx.compose.foundation.lazy.items
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DevelopersScreen() {
+fun AlbumScreen() {
     val api = RetrofitClient.api
 
     var albums by remember { mutableStateOf(listOf<AlbumDTO>()) }
