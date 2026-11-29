@@ -9,8 +9,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.carti_api.ui.theme.Carti_apiTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,28 +27,41 @@ class MainActivity : ComponentActivity() {
         setContent {
             Carti_apiTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                  MyApp()
                 }
             }
         }
     }
 }
+fun MyApp() {
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    val navController = rememberNavController()
+    var isDarkTheme by rememberSaveable { mutableStateOf(false) }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Carti_apiTheme {
-        Greeting("Android")
+    GamesRetrofitTheme(darkTheme = isDarkTheme) {
+
+        Scaffold(
+            topBar = {
+                AppTopBar(
+                    navController = navController,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = { isDarkTheme = !isDarkTheme }
+                )
+            }
+        ) { padding ->
+            NavHost(
+                navController = navController,
+                startDestination = "games",
+                modifier = Modifier.padding(padding)
+            ) {
+                composable("games") {
+                    GamesScreen()
+                }
+
+                composable("developers") {
+                    DevelopersScreen()
+                }
+            }
+        }
     }
 }

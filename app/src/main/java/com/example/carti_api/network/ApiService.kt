@@ -22,7 +22,7 @@ interface ApiService {
     fun updateSong(@Path("id") id: Long, @Body body: SongRequest): Call<SongDTO>
 
     @DELETE("v1/songs{id}")
-    fun deleteSong(@Path("id") id: Long, @Body body: SongRequest): Call<Map<String, String>>
+    fun deleteSong(@Path("id") id: Long): Call<Map<String, String>>
 
     @GET("v1/albums")
     fun getAlbums(): Call<List<AlbumDTO>>
