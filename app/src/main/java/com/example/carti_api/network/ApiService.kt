@@ -21,7 +21,7 @@ interface ApiService {
     @PUT("v1/songs/{id}")
     fun updateSong(@Path("id") id: Long, @Body body: SongRequest): Call<SongDTO>
 
-    @DELETE("v1/songs{id}")
+    @DELETE("v1/songs/{id}")
     fun deleteSong(@Path("id") id: Long): Call<Map<String, String>>
 
     @GET("v1/albums")

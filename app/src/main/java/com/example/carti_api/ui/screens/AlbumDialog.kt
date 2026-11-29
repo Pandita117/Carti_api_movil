@@ -32,7 +32,6 @@ import androidx.compose.ui.window.Dialog
 import com.example.carti_api.data.AlbumDTO
 import com.example.carti_api.data.AlbumRequest
 import com.example.carti_api.network.RetrofitClient
-import java.sql.Date
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -45,12 +44,14 @@ fun AlbumFormDialog(
 ) {
     val api = RetrofitClient.api
     var album_name by remember { mutableStateOf(initial?.album_name ?: "") }
-    var release_date by remember { mutableStateOf(initial?.release_date?.toString() ?: "") }
+    var release_date by remember { mutableStateOf(initial?.release_date ?: "") }
     var longText by remember {
         mutableStateOf(if (initial == null || initial.long == 0) "" else initial.long.toString())
     }
     var description by remember { mutableStateOf(initial?.description ?: "") }
     var saving by remember { mutableStateOf(false) }
+
+    val dateRegex = Regex("""^\d{4}-\d{2}-\d{2}$""")
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(shape = MaterialTheme.shapes.medium) {
@@ -75,13 +76,13 @@ fun AlbumFormDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(onClick = {
-                        if (album_name.isBlank()) return@Button
-                        val parsedDate = runCatching { Date.valueOf(release_date.trim()) }.getOrNull() ?: return@Button
-                        val parsedLong = longText.toIntOrNull() ?: 0
+                        val trimmedDate = release_date.trim()
+                        if (album_name.isBlank() || !dateRegex.matches(trimmedDate)) return@Button
+                        val parsedLong = longText.trim().toIntOrNull() ?: 0
                         saving = true
                         val body = AlbumRequest(
-                            album_name = album_name,
-                            release_date = parsedDate,
+                            album_name = album_name.trim(),
+                            release_date = trimmedDate,
                             long = parsedLong,
                             description = description.takeIf { it.isNotBlank() }
                         )
@@ -92,7 +93,10 @@ fun AlbumFormDialog(
                                     response.body()?.let(onSaved)
                                     saving = false
                                 }
-                                override fun onFailure(call: Call<AlbumDTO>, t: Throwable) { saving = false }
+                                override fun onFailure(call: Call<AlbumDTO>, t: Throwable) {
+                                    t.printStackTrace()
+                                    saving = false
+                                }
                             })
                         } else {
                             api.updateAlbum(initial.id, body).enqueue(object : Callback<AlbumDTO> {
@@ -100,7 +104,10 @@ fun AlbumFormDialog(
                                     response.body()?.let(onSaved)
                                     saving = false
                                 }
-                                override fun onFailure(call: Call<AlbumDTO>, t: Throwable) { saving = false }
+                                override fun onFailure(call: Call<AlbumDTO>, t: Throwable) {
+                                    t.printStackTrace()
+                                    saving = false
+                                }
                             })
                         }
                     }) {

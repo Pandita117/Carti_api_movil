@@ -25,16 +25,15 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = CyanPrimaryDark,
-    onPrimary = Color.Black,
+    primary = CyanPrimaryLight,
+    onPrimary = Color.White,
     secondary = CyanSecondary,
     onSecondary = Color.Black,
     tertiary = CyanTertiary,
-    background = BackgroundDark,
-    onBackground = Color.White,
-    surface = SurfaceDark,
-    onSurface = Color.White
-
+    background = BackgroundLight,
+    onBackground = Color.Black,
+    surface = SurfaceLight,
+    onSurface = Color.Black
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFFBFE),

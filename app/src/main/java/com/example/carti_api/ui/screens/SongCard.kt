@@ -35,9 +35,11 @@ fun SongCard(song: SongDTO, onEdit: () -> Unit, onDelete: () -> Unit) {
             Text(text = song.name, style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(4.dp))
 
-            Text(text = song.lyrics.ifBlank { "-" }, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = song.lyrics?.takeIf { it.isNotBlank() } ?: "-",
+                style = MaterialTheme.typography.bodyMedium
+            )
             Spacer(modifier = Modifier.height(4.dp))
-
             Text(text = "Duración: ${song.duration}", style = MaterialTheme.typography.bodyMedium)
             Spacer(modifier = Modifier.height(4.dp))
 
