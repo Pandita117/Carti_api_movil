@@ -88,7 +88,7 @@ fun SongFormDialog(
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = lyrics,
-                    onValueChange = { duration = it },
+                    onValueChange = { lyrics = it },
                     label = { Text("Letras") })
                 Spacer(Modifier.height(8.dp))
 

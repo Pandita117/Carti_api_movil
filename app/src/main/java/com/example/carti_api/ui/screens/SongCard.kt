@@ -35,13 +35,14 @@ fun SongCard(song: SongDTO, onEdit: () -> Unit, onDelete: () -> Unit) {
             Text(text = song.name, style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(4.dp))
 
+
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = "Duración: ${song.duration}", style = MaterialTheme.typography.bodyMedium)
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = song.lyrics?.takeIf { it.isNotBlank() } ?: "-",
                 style = MaterialTheme.typography.bodyMedium
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "Duración: ${song.duration}", style = MaterialTheme.typography.bodyMedium)
-            Spacer(modifier = Modifier.height(4.dp))
 
             val albumName = song.album?.album_name ?: "-"
             val albumRelease = song.album?.release_date?.toString() ?: "-"
