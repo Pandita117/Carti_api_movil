@@ -60,4 +60,7 @@ dependencies {
     implementation("com.squareup.okhttp3:logging-interceptor:4.10.0")  //CREAE CONFIGURACIONES DE RETROFIT
     implementation("androidx.navigation:navigation-compose:2.8.3") //navegacion
 
+    implementation("androidx.compose.material:material-icons-extended")
+
+
 }
